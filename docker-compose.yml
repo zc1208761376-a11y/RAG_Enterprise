@@ -1,0 +1,15 @@
+version: '3.9'
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.11.3
+    ports:
+      - "6335:6333"
+      - "6336:6334"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+volumes:
+  qdrant_storage:
